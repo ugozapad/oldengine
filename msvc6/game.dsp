@@ -92,75 +92,83 @@ LINK32=link.exe
 # PROP Default_Filter "cpp;c;cxx;rc;def;r;odl;idl;hpj;bat"
 # Begin Source File
 
+SOURCE=..\bullet.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\camera.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\cfilesystem.cpp
+SOURCE=..\filesystem.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\cfontmanager.cpp
+SOURCE=..\fontmanager.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\cgame.cpp
+SOURCE=..\game.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\cinput.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\cmodel.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\cobject.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\cplayer.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\crenderer.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\crnd_d3d7.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\crnd_tex.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\crnd_texcontainer.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\crnd_vbuf.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\ctimer.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\cvisual_sprite.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\cwnd.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=..\cworld.cpp
+SOURCE=..\input.cpp
 # End Source File
 # Begin Source File
 
 SOURCE=..\main.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\model.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\object.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\player.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\renderer.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\rnd_d3d7.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\rnd_tex.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\rnd_texcontainer.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\rnd_vbuf.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\timer.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\types.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\visual_sprite.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\wnd.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\world.cpp
 # End Source File
 # End Group
 # Begin Group "Header Files"
@@ -168,75 +176,75 @@ SOURCE=..\main.cpp
 # PROP Default_Filter "h;hpp;hxx;hm;inl"
 # Begin Source File
 
+SOURCE=..\array.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\camera.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\carray.h
+SOURCE=..\filesystem.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\cfilesystem.h
+SOURCE=..\fontmanager.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\cfontmanager.h
+SOURCE=..\game.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\cgame.h
+SOURCE=..\input.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\cinput.h
+SOURCE=..\math.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\cmath.h
+SOURCE=..\model.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\cmodel.h
+SOURCE=..\object.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\cobject.h
+SOURCE=..\player.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\cplayer.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\crenderer.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\cstr.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\ctimer.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\ctypes.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\cvisual_sprite.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\cwnd.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\cworld.h
+SOURCE=..\renderer.h
 # End Source File
 # Begin Source File
 
 SOURCE=..\stb_image.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\str.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\timer.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\types.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\visual_sprite.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\wnd.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\world.h
 # End Source File
 # End Group
 # Begin Group "Resource Files"

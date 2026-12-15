@@ -18,58 +18,61 @@
     <ClCompile Include="..\camera.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cfilesystem.cpp">
+    <ClCompile Include="..\filesystem.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cfontmanager.cpp">
+    <ClCompile Include="..\fontmanager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cgame.cpp">
+    <ClCompile Include="..\game.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cinput.cpp">
+    <ClCompile Include="..\input.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cmodel.cpp">
+    <ClCompile Include="..\model.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cobject.cpp">
+    <ClCompile Include="..\object.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cplayer.cpp">
+    <ClCompile Include="..\player.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\crenderer.cpp">
+    <ClCompile Include="..\renderer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\crnd_d3d7.cpp">
+    <ClCompile Include="..\rnd_d3d7.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\crnd_tex.cpp">
+    <ClCompile Include="..\rnd_tex.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\crnd_texcontainer.cpp">
+    <ClCompile Include="..\rnd_texcontainer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\crnd_vbuf.cpp">
+    <ClCompile Include="..\rnd_vbuf.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ctimer.cpp">
+    <ClCompile Include="..\timer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cvisual_sprite.cpp">
+    <ClCompile Include="..\visual_sprite.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cwnd.cpp">
+    <ClCompile Include="..\wnd.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cworld.cpp">
+    <ClCompile Include="..\world.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\cbullet.cpp">
+    <ClCompile Include="..\bullet.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\types.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -77,55 +80,55 @@
     <ClInclude Include="..\camera.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\carray.h">
+    <ClInclude Include="..\array.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cfilesystem.h">
+    <ClInclude Include="..\filesystem.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cfontmanager.h">
+    <ClInclude Include="..\fontmanager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cgame.h">
+    <ClInclude Include="..\game.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cinput.h">
+    <ClInclude Include="..\input.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cmath.h">
+    <ClInclude Include="..\lemath.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cmodel.h">
+    <ClInclude Include="..\model.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cobject.h">
+    <ClInclude Include="..\object.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cplayer.h">
+    <ClInclude Include="..\player.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\crenderer.h">
+    <ClInclude Include="..\renderer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cstr.h">
+    <ClInclude Include="..\str.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\ctimer.h">
+    <ClInclude Include="..\timer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\ctypes.h">
+    <ClInclude Include="..\types.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cvisual_sprite.h">
+    <ClInclude Include="..\visual_sprite.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cwnd.h">
+    <ClInclude Include="..\wnd.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cworld.h">
+    <ClInclude Include="..\world.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\cbullet.h">
+    <ClInclude Include="..\bullet.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

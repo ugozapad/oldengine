@@ -6,10 +6,10 @@
 #include <stdio.h>
 #include <windows.h>
 #include <gl/gl.h>
-#include "cinput.h"
-#include "crenderer.h"
-#include "ctimer.h"
-#include "cgame.h"
+#include "input.h"
+#include "renderer.h"
+#include "timer.h"
+#include "game.h"
 
 /**************************
  * Function Declarations
