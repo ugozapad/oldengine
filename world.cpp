@@ -1,4 +1,5 @@
 #include <string.h>
+#include "debug.h"
 #include "world.h"
 #include "object.h"
 #include "renderer.h"
@@ -21,7 +22,7 @@ void CWorld::LoadWorld(const char* filename)
 	FILE* file = fopen(filename, isText ? "r" : "rb");
 	if (!file)
 	{
-		printf("CWorld::LoadWorld: World '%s' is not found\n", filename);
+		DPrintf("CWorld::LoadWorld: World '%s' is not found\n", filename);
 		return;
 	}
 	
@@ -209,7 +210,7 @@ void Error_Static( const char* msg, ... )
 	vsprintf( buf, msg, args );
 	va_end( args );
 
-	printf( "ERROR: %s", buf );
+	DPrintf( "ERROR: %s", buf );
 }
 
 void CResource::Load( const char* filename, CResource::EResourceType resourceType )

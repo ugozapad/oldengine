@@ -101,7 +101,7 @@ void CWndBase::AutoResize()
 {
 	if (m_Text.IsEmpty())
 	{
-		//printf("CWndBase::AutoResize: canno't resize without text\n");
+		//DPrintf("CWndBase::AutoResize: canno't resize without text\n");
 	}
 	else
 	{
@@ -116,7 +116,7 @@ void CWndBase::AutoResize()
 	}
 	else
 	{
-		//printf("CWndBase::AutoResize: canno't resize without texture\n");
+		//DPrintf("CWndBase::AutoResize: canno't resize without texture\n");
 	}
 }
 

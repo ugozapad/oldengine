@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "debug.h"
 #include "model.h"
 
 CModel::CModel()
@@ -32,7 +33,7 @@ void CModel::Load(const char* filename)
 	FILE* file = fopen(filename, "rb");
 	if (file == NULL)
 	{
-		printf("Cannot load file %s\n", filename);
+		DPrintf("Cannot load file %s\n", filename);
 		return;
 	}
 
@@ -41,7 +42,7 @@ void CModel::Load(const char* filename)
 
 	if (header.version != MODEL_VERSION)
 	{
-		printf("Model %s version %i is older than %i\n", 
+		DPrintf("Model %s version %i is older than %i\n", 
 			filename, header.version, MODEL_VERSION);
 
 		return;

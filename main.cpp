@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <windows.h>
 #include <gl/gl.h>
+#include "debug.h"
 #include "input.h"
 #include "renderer.h"
 #include "timer.h"
@@ -81,7 +82,9 @@ int WINAPI WinMain (HINSTANCE hInstance,
       0, 0, (rc.right - rc.left), (rc.bottom - rc.top),
       NULL, NULL, hInstance, NULL);
 
-	printf("Starting rendering device at window %ix%i\n", width, height);
+    Debug_Init();
+
+	DPrintf("Starting rendering device at window %ix%i\n", width, height);
 
 	/* Start input device */
 	input = new CInput();
@@ -152,6 +155,8 @@ int WINAPI WinMain (HINSTANCE hInstance,
     /* destroy input */
 	input->Shutdown();
 	delete input; input = NULL;
+
+    Debug_Shutdown();
 
     /* destroy the window explicitly */
     DestroyWindow (hWnd);

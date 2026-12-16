@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <gl/gl.h>
 #include <gl/glu.h>
+#include "debug.h"
 #include "renderer.h"
 #include "fontmanager.h"
 
@@ -71,17 +72,17 @@ void CRenderer::Init(void* window)
 	fontman.Init();
 
     /* Write GPU stuff */
-    printf("%s %s\n", glGetString(GL_VENDOR), glGetString(GL_RENDERER));
-    printf("OpenGL ver. %s\n", glGetString(GL_VERSION));
+    DPrintf("%s %s\n", glGetString(GL_VENDOR), glGetString(GL_RENDERER));
+    DPrintf("OpenGL ver. %s\n", glGetString(GL_VERSION));
     
 	/* Write renderer stuff */
-	printf("sizeof(CRenderer)=%i\n", sizeof(CRenderer));
-	printf("sizeof(CTexture)=%i\n", sizeof(CTexture));
-	printf("sizeof(CTextureContainer)=%i\n", sizeof(CTextureContainer));
-	printf("sizeof(CVertexBuffer)=%i\n", sizeof(CVertexBuffer));
-	printf("sizeof(CVisual_Sprite)=%i\n", sizeof(CVisual_Sprite));
-	printf("sizeof(CModel)=%i\n", sizeof(CModel));
-	printf("sizeof(SModelHeader)=%i\n", sizeof(SModelHeader));
+	DPrintf("sizeof(CRenderer)=%i\n", sizeof(CRenderer));
+	DPrintf("sizeof(CTexture)=%i\n", sizeof(CTexture));
+	DPrintf("sizeof(CTextureContainer)=%i\n", sizeof(CTextureContainer));
+	DPrintf("sizeof(CVertexBuffer)=%i\n", sizeof(CVertexBuffer));
+	DPrintf("sizeof(CVisual_Sprite)=%i\n", sizeof(CVisual_Sprite));
+	DPrintf("sizeof(CModel)=%i\n", sizeof(CModel));
+	DPrintf("sizeof(SModelHeader)=%i\n", sizeof(SModelHeader));
 
     /* reset opengl errors */
     glGetError();

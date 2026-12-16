@@ -2,6 +2,7 @@
 #include <ASSERT.h>
 #include <windows.h>
 #include <gl/gl.h>
+#include "debug.h"
 #include "renderer.h"
 
 #define STBI_NO_SIMD
@@ -28,7 +29,7 @@ const char* GetOpenGLError(GLenum error)
 
 void ReportOpenGLError(GLenum error, const char* file, int line)
 {
-	printf("OpenGL Error: %s(%i) %s\n", file, line, GetOpenGLError(error));
+	DPrintf("OpenGL Error: %s(%i) %s\n", file, line, GetOpenGLError(error));
 }
 
 #define CHECK_GL_ERROR() \
@@ -60,7 +61,7 @@ bool CTexture::LoadFromFile(const char* path)
 	stbi_uc *data = stbi_load(path, &width, &height, &channels, STBI_rgb_alpha);
 	if (!data)
 	{
-		printf("Failed to create texture %s\n", stbi_failure_reason());
+		DPrintf("Failed to create texture %s\n", stbi_failure_reason());
 		return false;
 	}
 	

@@ -138,6 +138,7 @@
   <ItemGroup>
     <ClCompile Include="..\camera.cpp" />
     <ClCompile Include="..\bullet.cpp" />
+    <ClCompile Include="..\debug.cpp" />
     <ClCompile Include="..\filesystem.cpp" />
     <ClCompile Include="..\fontmanager.cpp" />
     <ClCompile Include="..\game.cpp" />
@@ -162,6 +163,7 @@
     <ClInclude Include="..\camera.h" />
     <ClInclude Include="..\array.h" />
     <ClInclude Include="..\bullet.h" />
+    <ClInclude Include="..\debug.h" />
     <ClInclude Include="..\filesystem.h" />
     <ClInclude Include="..\fontmanager.h" />
     <ClInclude Include="..\game.h" />

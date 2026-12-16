@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "debug.h"
 #include "timer.h"
 #include "input.h"
 #include "renderer.h"
@@ -168,7 +169,7 @@ void CGame::LoadWorld(const char* filename)
 	static char worldFilename[260 + 1];
 	strcpy(worldFilename, filename);
 	
-	printf("Loading world %s\n", filename);
+	DPrintf("Loading world %s\n", filename);
 	
 	// Check for file
 	FILE* file = fopen(worldFilename, "rb");
@@ -184,7 +185,7 @@ void CGame::LoadWorld(const char* filename)
 			file = fopen(worldFilename, "r");
 			if (!file)
 			{
-				printf("CGame::LoadWorld: World '%s' is not found\n", filename);
+				DPrintf("CGame::LoadWorld: World '%s' is not found\n", filename);
 				return;
 			}
 		}

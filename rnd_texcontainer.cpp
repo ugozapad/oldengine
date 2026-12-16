@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include "debug.h"
 #include "renderer.h"
 
 CTextureContainer* texcontainer = NULL;
@@ -37,7 +38,7 @@ CTexture* CTextureContainer::LoadTexture(const char* filename)
 
 	// create texture
 
-	printf("Uncached loading : %s\n", filename);
+	DPrintf("Uncached loading : %s\n", filename);
 
 	CTexture* texture = renderer->CreateTexture();
 	texture->LoadFromFile(filename);

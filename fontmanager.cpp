@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include "types.h"
+#include "debug.h"
 #include "fontmanager.h"
 #include "renderer.h"
 
@@ -128,7 +129,7 @@ BOOL SaveHBITMAPToFile(HBITMAP hBitmap, LPCTSTR lpszFileName)
 
 CFont* CFontManager::CompileFont(const char* fontname, const char* texturename, int fontsize)
 {
-	printf("Compining font %s %i\n", fontname, fontsize);
+	DPrintf("Compining font %s %i\n", fontname, fontsize);
 
 	// generate bitmap
 
@@ -248,7 +249,7 @@ void CFont::Load(const char* filename)
 	FILE* file = fopen(filename, "rb");
 	if (!file)
 	{
-		printf("CFont::Load: failed to open %s\n", filename);
+		DPrintf("CFont::Load: failed to open %s\n", filename);
 		return;
 	}
 
@@ -268,7 +269,7 @@ void CFont::Save(const char* filename)
 	FILE* file = fopen(filename, "wb");
 	if (!file)
 	{
-		printf("CFont::Save: failed to save %s\n", filename);
+		DPrintf("CFont::Save: failed to save %s\n", filename);
 		return;
 	}
 
