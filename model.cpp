@@ -23,7 +23,7 @@ void CModel::Render(const SRenderData* rnd_data)
 {
 	renderer->PushTransformMatrix();
 
-	renderer->DrawVertexBuffer(vbuf, numVert);
+	renderer->DrawVertexBuffer(vbuf, numVert, sizeof(SModelVertex));
 
 	renderer->PopTransformMatrix();
 }

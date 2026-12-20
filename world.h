@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include "array.h"
+#include "str.h"
 #include "object.h"
 
 class CQuadTree;
@@ -62,52 +63,5 @@ extern CLevelController* levelcontroller;
 *   - Object [CHUNK_OBJECT]
 *   - Textures [CHUNK_TEXTURES]
 */
-
-class CResource
-{
-	enum EResourceType
-	{
-		RESTYPE_NONE,
-		RESTYPE_TEXTURE,
-		RESTYPE_VISUAL,
-		RESTYPE_SOUND,
-
-		RESTYPE_MAX
-	};
-
-public:
-	union
-	{
-		class CTexture* m_pTexture;
-		class CVisual* m_pVisual;
-		class CSound* m_pSound;
-	};
-
-	EResourceType m_resourceType;
-
-public:
-	CResource()
-	{
-		m_pTexture = NULL;
-		m_pVisual = NULL;
-		m_pSound = NULL;
-		m_resourceType = CResource::RESTYPE_NONE;
-	}
-
-	~CResource()
-	{
-		m_pTexture = NULL;
-		m_pVisual = NULL;
-		m_pSound = NULL;
-	}
-
-	void Load(const char* filename, CResource::EResourceType resourceType);
-
-
-};
-
-class CResourceManager
-{
-};
 
 #endif

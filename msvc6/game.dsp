@@ -100,6 +100,10 @@ SOURCE=..\camera.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\debug.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\filesystem.cpp
 # End Source File
 # Begin Source File
@@ -133,6 +137,10 @@ SOURCE=..\player.cpp
 # Begin Source File
 
 SOURCE=..\renderer.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\Resource.cpp
 # End Source File
 # Begin Source File
 
@@ -184,6 +192,10 @@ SOURCE=..\camera.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\debug.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\filesystem.h
 # End Source File
 # Begin Source File
@@ -217,6 +229,10 @@ SOURCE=..\player.h
 # Begin Source File
 
 SOURCE=..\renderer.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\Resource.h
 # End Source File
 # Begin Source File
 

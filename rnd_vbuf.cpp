@@ -102,6 +102,11 @@ void CVertexBuffer::Unbind()
 	}
 }
 
+uint CVertexBuffer::GetVertexBufferFormat()
+{
+	return bufformat;
+}
+
 /////////////////////////////////////////////////////////////////////
 // Vertex Buffer implementation through GL_ARB_vertex_buffer_object 
 

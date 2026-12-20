@@ -1,0 +1,19 @@
+Log started
+Starting rendering device at window 1024x768
+NVIDIA Corporation NVIDIA GeForce GTX 750 Ti/PCIe/SSE2
+OpenGL ver. 4.6.0 NVIDIA 581.80
+sizeof(CRenderer)=416
+sizeof(CTexture)=20
+sizeof(CTextureContainer)=16
+sizeof(CVertexBuffer)=16
+sizeof(CVisual_Sprite)=8
+sizeof(CModel)=56
+sizeof(SModelHeader)=64
+Uncached loading : data/textures/tracer.jpg
+Uncached loading : data/textures/ui_cursor.png
+Uncached loading : data/textures/mainbg.jpg
+Uncached loading : data/textures/btn_newgame.png
+Uncached loading : data/textures/health.png
+Loading world data/levels/test.txt
+Uncached loading : data/textures/koshka1.jpg
+Uncached loading : data/textures/pc.png

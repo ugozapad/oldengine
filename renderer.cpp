@@ -27,6 +27,7 @@ CRenderer::CRenderer()
 	memset(&viewport, 0, sizeof(viewport));
 	context = NULL;
 	flags=0;
+	m_vertexcount=0;
 }
 
 // class destructor
@@ -110,7 +111,85 @@ void CRenderer::Shutdown()
     free(context); context = NULL;
 }
 
-void CRenderer::DrawVertexBuffer(CVertexBuffer* vbuf, uint vertexcount)
+void CRenderer::AddVertex2(float x, float y)
+{
+	int idx = m_vertexcount++;
+	m_vertex[idx].vertex.x = x;
+	m_vertex[idx].vertex.y = y;
+	m_vertex[idx].vertex.z = 0.0f;
+	m_vertex[idx].texcoord.x = 0.0f;
+	m_vertex[idx].texcoord.y = 0.0f;
+	m_vertex[idx].color = 0xffffffff;
+}
+
+void CRenderer::AddVertex2Texcoord2(float x, float y, float s, float t)
+{
+	int idx = m_vertexcount++;
+	m_vertex[idx].vertex.x = x;
+	m_vertex[idx].vertex.y = y;
+	m_vertex[idx].vertex.z = 0.0f;
+	m_vertex[idx].texcoord.x = s;
+	m_vertex[idx].texcoord.y = t;
+	m_vertex[idx].color = 0xffffffff;
+}
+
+void CRenderer::AddVertex2Texcoord2Color4(float x, float y, float s, float t, uint color)
+{
+	int idx = m_vertexcount++;
+	m_vertex[idx].vertex.x = x;
+	m_vertex[idx].vertex.y = y;
+	m_vertex[idx].vertex.z = 0.0f;
+	m_vertex[idx].texcoord.x = s;
+	m_vertex[idx].texcoord.y = t;
+	m_vertex[idx].color = color;
+}
+
+void CRenderer::AddVertex2Color4(float x, float y, uint color)
+{
+	int idx = m_vertexcount++;
+	m_vertex[idx].vertex.x = x;
+	m_vertex[idx].vertex.y = y;
+	m_vertex[idx].vertex.z = 0.0f;
+	m_vertex[idx].texcoord.x = 0.0f;
+	m_vertex[idx].texcoord.y = 0.0f;
+	m_vertex[idx].color = color;
+}
+
+void CRenderer::AddVertex3(float x, float y, float z)
+{
+	int idx = m_vertexcount++;
+	m_vertex[idx].vertex.x = x;
+	m_vertex[idx].vertex.y = y;
+	m_vertex[idx].vertex.z = z;
+	m_vertex[idx].texcoord.x = 0.0f;
+	m_vertex[idx].texcoord.y = 0.0f;
+	m_vertex[idx].color = 0xffffffff;
+}
+
+void CRenderer::FlushVertex(EPrimitiveType type)
+{
+	if (type == PRIMITIVE_TYPE_LINES)
+		glBegin(GL_LINES);
+	else if (type == PRIMITIVE_TYPE_TRIANGLES)
+		glBegin(GL_TRIANGLES);
+	else if (type == PRIMITIVE_TYPE_QUAD)
+		glBegin(GL_QUADS);
+	else
+		DError("wrong primitive type");
+
+	for (int i = 0; i < m_vertexcount; i++)
+	{
+		glColor4ubv((const GLubyte*)&m_vertex[i].color);
+		glTexCoord2f(m_vertex[i].texcoord.x, m_vertex[i].texcoord.y);
+		glVertex3f(m_vertex[i].vertex.x, m_vertex[i].vertex.y, m_vertex[i].vertex.z);
+	}
+
+	glEnd();
+
+	m_vertexcount = 0;
+}
+
+void CRenderer::DrawVertexBuffer(CVertexBuffer* vbuf, uint vertexcount, uint stride)
 {
 	vbuf->Bind();
 	glDrawArrays(GL_TRIANGLES, 0, vertexcount);
@@ -121,91 +200,123 @@ void CRenderer::DrawLine(float x1, float y1, float x2, float y2, uint color)
 {
 	SetTexture(NULL);
 
-	glPolygonMode(GL_BACK, GL_LINE);
+	SetPolygonMode(false);
 
-	glMatrixMode(GL_PROJECTION);
-	glLoadIdentity();
-	glOrtho((float)viewport.x, (float)viewport.width, (float)viewport.height, (float)viewport.y, -1.0f, 1.0f);
+	Set2DProjection(true);
 
-	glPushAttrib(GL_CURRENT_BIT);
-	glColor4ubv((const GLubyte*)&color);
+	AddVertex2Color4(x1, y1, color);
+	AddVertex2Color4(x2, y2, color);
+	FlushVertex(PRIMITIVE_TYPE_LINES);
 
-	glBegin(GL_LINES);
-		glVertex2f(x1, y1);
-		glVertex2f(x2, y2);
-	glEnd();
-
-	glPopAttrib();
-
-	glLoadIdentity();
+	SetIdentityProjection();
 }
 
 void CRenderer::DrawRectColoredWire(float x, float y, float w, float h, uint color)
 {
 	SetTexture(NULL);
 
-	glPolygonMode(GL_BACK, GL_LINE);
+	SetPolygonMode(false);
 
-	glMatrixMode(GL_PROJECTION);
-	glLoadIdentity();
-	glOrtho((float)viewport.x, (float)viewport.width, (float)viewport.height, (float)viewport.y, -1.0f, 1.0f);
+	Set2DProjection(true);
 
-	glPushAttrib(GL_CURRENT_BIT);
-	glColor4ubv((const GLubyte*)&color);
+	AddVertex2Color4(x, y, color);
+	AddVertex2Color4(x + w, y, color);
+	AddVertex2Color4(x + w, y + h, color);
+	AddVertex2Color4(x, y + h, color);
+	FlushVertex(PRIMITIVE_TYPE_QUAD);
 
-	glBegin(GL_QUADS);
-		glVertex2f(x, y);
-		glVertex2f(x + w, y);
-		glVertex2f(x + w, y + h);
-		glVertex2f(x, y + h);
-	glEnd();
-
-	glPopAttrib();
-
-	glLoadIdentity();
+	SetIdentityProjection();
 }
 
 void CRenderer::DrawTile(CTexture* texture, float x, float y, float w, float h, float s1, float t1, float s2, float t2)
 {
 	SetTexture(texture);
 
-	glPolygonMode(GL_BACK, GL_FILL);
+	SetPolygonMode(true);
+	Set2DProjection(true);
 	
-	glMatrixMode(GL_PROJECTION);
-	glLoadIdentity();
-	glOrtho((float)viewport.x, (float)viewport.width, (float)viewport.height, (float)viewport.y, -1.0f, 1.0f);
-	
-	glBegin(GL_QUADS);
-  		glTexCoord2f(s1, t1); glVertex2f(x, y); 
-    	glTexCoord2f(s2, t1); glVertex2f(x+w, y); 
-    	glTexCoord2f(s2, t2); glVertex2f(x+w, y+h); 
-    	glTexCoord2f(s1, t2); glVertex2f(x,y+h);
-	glEnd();
+	AddVertex2Texcoord2(x, y, s1, t1);
+	AddVertex2Texcoord2(x + w, y, s2, t1);
+	AddVertex2Texcoord2(x + w, y + h, s2, t2);
+	AddVertex2Texcoord2(x, y + h, s1, t2);
+	FlushVertex(PRIMITIVE_TYPE_QUAD);
 
-	glLoadIdentity();
+	SetIdentityProjection();
+}
+
+void CRenderer::SetProjection(bool thirddim)
+{
+	if (thirddim)
+	{
+		glMatrixMode(GL_PROJECTION);
+		glLoadIdentity();
+	}
+	else
+	{
+		glMatrixMode(GL_PROJECTION);
+		glLoadIdentity();
+		glOrtho((float)viewport.x, (float)viewport.width, (float)viewport.height, (float)viewport.y, -1.0f, 1.0f);
+	}
 }
 
 void CRenderer::DrawTexture(CTexture* texture, float x, float y, float w, float h)
 {
 	SetTexture(texture);
 	
-	glPolygonMode(GL_BACK, GL_FILL);
+	SetPolygonMode(true);
 	
-	glMatrixMode(GL_PROJECTION);
-	glLoadIdentity();
-	glOrtho((float)viewport.x, (float)viewport.width, (float)viewport.height, (float)viewport.y, -1.0f, 1.0f);
-	
-	glBegin(GL_QUADS);
-  		glTexCoord2f(0.0f, 0.0f); glVertex2f(x, y); 
-    	glTexCoord2f(1.0f, 0.0f); glVertex2f(x+w, y); 
-    	glTexCoord2f(1.0f, 1.0f); glVertex2f(x+w, y+h); 
-    	glTexCoord2f(0.0f, 1.0f); glVertex2f(x,y+h);
-	glEnd();
+	Set2DProjection(true);
 
-	glLoadIdentity();
+	AddVertex2Texcoord2(x, y, 0.0f, 0.0f);
+	AddVertex2Texcoord2(x+w, y, 1.0f, 0.0f);
+	AddVertex2Texcoord2(x+w, y+h, 1.0f, 1.0f);
+	AddVertex2Texcoord2(x, y+h, 0.0f, 1.0f);
+	FlushVertex(PRIMITIVE_TYPE_QUAD);
+}
+
+void CRenderer::DrawTextureColored(CTexture* texture, float x, float y, float w, float h, uint color)
+{
+	SetTexture(texture);
+
+	SetPolygonMode(true);
+
+	Set2DProjection(true);
+
+	AddVertex2Texcoord2Color4(x, y, 0.0f, 0.0f, color);
+	AddVertex2Texcoord2Color4(x + w, y, 1.0f, 0.0f, color);
+	AddVertex2Texcoord2Color4(x + w, y + h, 1.0f, 1.0f, color);
+	AddVertex2Texcoord2Color4(x, y + h, 0.0f, 1.0f, color);
+	FlushVertex(PRIMITIVE_TYPE_QUAD);
 }
 
 /*
+
+void CRenderer::DrawTexture(CTexture* texture, float x, float y, float w, float h)
+{
+	SetTexture(texture);
+
+	SetPolygonMode(true);
+
+	Set2DProjection(true);
+
+
+
+	glBegin(GL_QUADS);
+		glTexCoord2f(0.0f, 0.0f); glVertex2f(x, y);
+		glTexCoord2f(1.0f, 0.0f); glVertex2f(x+w, y);
+		glTexCoord2f(1.0f, 1.0f); glVertex2f(x+w, y+h);
+		glTexCoord2f(0.0f, 1.0f); glVertex2f(x,y+h);
+	glEnd();
+
+
+	//AddVertex2Texcoord2(x, y, 0.0f, 0.0f);
+	//AddVertex2Texcoord2(x+w, y, 1.0f, 0.0f);
+	//AddVertex2Texcoord2(x+w, y+h, 1.0f, 1.0f);
+	//AddVertex2Texcoord2(x, y+h, 0.0f, 1.0f);
+	//FlushVertex(PRIMITIVE_TYPE_QUAD);
+
+	SetIdentityProjection();
+}
 
 void CRenderer::DrawTextureRot(CTexture* texture, float x, float y, float w, float h, float angle)
 {
@@ -271,23 +382,7 @@ void CRenderer::DrawTextureRotScale(CTexture* texture, float x, float y, float w
 
 */
 
-void CRenderer::DrawTexture3D(CTexture* texture, float x, float y, float w, float h)
-{
-	SetTexture(texture);	
-	
-	glPolygonMode(GL_BACK, GL_FILL);
 
-	// Change model matrix
-	glMatrixMode(GL_MODELVIEW);
-	glLoadIdentity();
-
-	glBegin(GL_QUADS);
-  		glTexCoord2f(0.0f, 0.0f); glVertex2f(x, y); 
-    	glTexCoord2f(1.0f, 0.0f); glVertex2f(x+w, y); 
-    	glTexCoord2f(1.0f, 1.0f); glVertex2f(x+w, y+h); 
-    	glTexCoord2f(0.0f, 1.0f); glVertex2f(x,y+h);
-	glEnd();
-}
 
 void CRenderer::DrawScreenOverlay(float r, float g, float b, float a)
 {
@@ -297,7 +392,9 @@ void CRenderer::DrawScreenOverlay(float r, float g, float b, float a)
 	glPushAttrib(GL_CURRENT_BIT);
 	glColor4f(r, g, b, a);
 
-	DrawTexture(NULL, 0.0f, 0.0f, (float)viewport.width, (float)viewport.height);
+	uint color = COLOR_RGBA(uint(r * 255.0f), uint(g * 255.0f), uint(b * 255.0f), uint(a * 255.0f));
+
+	DrawTextureColored(NULL, 0.0f, 0.0f, (float)viewport.width, (float)viewport.height, color);
 
 	glPopAttrib();
 
@@ -352,6 +449,40 @@ void CRenderer::SetViewport(int x, int y, int width, int height)
 void CRenderer::SetTexture(CTexture* texture)
 {
 	glBindTexture(GL_TEXTURE_2D, texture ? texture->handle : 0);
+}
+
+void CRenderer::SetPolygonMode(bool solid)
+{
+	if (solid)
+	{
+		RemoveRenderFlag(RENDER_FILL_WIRE);
+		SetRenderFlag(RENDER_FILL_SOLID);
+	}
+	else
+	{
+		RemoveRenderFlag(RENDER_FILL_SOLID);
+		SetRenderFlag(RENDER_FILL_WIRE);
+	}
+}
+
+void CRenderer::SetRenderFlag(uint flag)
+{
+	// already active
+	if (flags & flag)
+		return;
+
+	flags |= flag;
+	UpdateRendererState();
+}
+
+void CRenderer::RemoveRenderFlag(uint flag)
+{
+	// don't have flag
+	if (!(flags & flag))
+		return;
+
+	flags &= ~flag;
+	UpdateRendererState();
 }
 
 void CRenderer::BeginFrame()
@@ -413,6 +544,30 @@ void CRenderer::UpdateRendererState()
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
 	else
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+	if (flags & RENDER_2D_PROJECTION)
+		SetProjection(false);
+
+	if (flags & RENDER_FILL_SOLID)
+		glPolygonMode(GL_BACK, GL_FILL);
+
+	if (flags& RENDER_FILL_WIRE)
+		glPolygonMode(GL_BACK, GL_LINE);
+
+	// TEMPORARY FLAGS !!!
+
+	if (flags & RENDER_IDENTITY_PROJECTION)
+	{
+		IdentityProjection();
+
+		RemoveRenderFlag(RENDER_IDENTITY_PROJECTION);
+	}
+}
+
+void CRenderer::IdentityProjection()
+{
+	glMatrixMode(GL_PROJECTION);
+	glLoadIdentity();
 }
 
 ////////////////////

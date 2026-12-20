@@ -124,6 +124,11 @@ public:
 		return m_Text[idx];
 	}
 
+	const char& operator[]( const size_t idx ) const
+	{
+		return m_Text[idx];
+	}
+
 	void Clear()
 	{
 		Free();
@@ -142,7 +147,7 @@ public:
 		return strlen( m_Text );
 	}
 
-	const char* GetText()
+	const char* GetText() const
 	{
 		return (const char*)m_Text;
 	}

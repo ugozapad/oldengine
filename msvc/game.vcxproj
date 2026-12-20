@@ -147,7 +147,6 @@
     <ClCompile Include="..\object.cpp" />
     <ClCompile Include="..\player.cpp" />
     <ClCompile Include="..\renderer.cpp" />
-    <ClCompile Include="..\rnd_d3d7.cpp" />
     <ClCompile Include="..\rnd_d3d8.cpp" />
     <ClCompile Include="..\rnd_tex.cpp" />
     <ClCompile Include="..\rnd_texcontainer.cpp" />
@@ -173,6 +172,7 @@
     <ClInclude Include="..\object.h" />
     <ClInclude Include="..\player.h" />
     <ClInclude Include="..\renderer.h" />
+    <ClInclude Include="..\rnd_dx8.h" />
     <ClInclude Include="..\str.h" />
     <ClInclude Include="..\timer.h" />
     <ClInclude Include="..\types.h" />

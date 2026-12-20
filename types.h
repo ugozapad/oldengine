@@ -12,6 +12,7 @@ typedef unsigned int uint;
 void myassert(const char* _Message, const char* _File, unsigned _Line);
 
 #define THIS_FILE          __FILE__
+#define THIS_FUNCTION      __FUNCTION__
 
 #define ASSERT(f) \
 	do \

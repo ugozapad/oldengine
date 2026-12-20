@@ -4,6 +4,7 @@
 #include "object.h"
 #include "player.h"
 #include "world.h"
+#include "Resource.h"
 
 CObjectFactory objfactory;
 const char* objectTypeNames[OBJTYPE_COUNT] = { "CObject", "CPlayer", "CLevelController" };
@@ -50,11 +51,7 @@ void CObject::Render()
 
 void CObject::LoadVisual(const char* filename)
 {
-	if (strstr(filename, ".jpg") || strstr(filename, ".png") || strstr(filename, ".bmp"))
-	{
-		visual = renderer->CreateVisual(VISUAL_SPRITE);
-		visual->Load(filename);
-	}
+	visual = g_pResourceManager->LoadVisual(filename);
 }
 
 CObject* CObjectFactory::CreateByType(int type)

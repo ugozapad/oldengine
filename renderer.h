@@ -5,6 +5,9 @@
 #include "array.h"
 #include "lemath.h"
 
+#define COLOR_RGBA(r,g,b,a) \
+    ((uint)((((a)&0xff)<<24)|(((b)&0xff)<<16)|(((g)&0xff)<<8)|((r)&0xff)))
+
 enum EPixelFormat
 {
 	PIXEL_FORMAT_UNKNOWN,
@@ -24,6 +27,10 @@ enum ERenderFlags
 {
 	RENDER_2DFX_HIGHLIGHT = 1 << 1,
 	RENDER_BLACK_AS_ALPHA = 1 << 2,
+	RENDER_2D_PROJECTION = 1 << 3,
+	RENDER_FILL_WIRE = 1 << 4,
+	RENDER_FILL_SOLID = 1 << 5,
+	RENDER_IDENTITY_PROJECTION = 1 << 6,
 };
 
 enum EVertexBufferFlags
@@ -41,6 +48,14 @@ enum EVertexFormat
 	VERTEX_FORMAT_TEXCOORD1 = 1 << 4,		// Float 2
 };
 
+enum EPrimitiveType
+{
+	PRIMITIVE_TYPE_LINES, 
+	PRIMITIVE_TYPE_TRIANGLES, 
+	PRIMITIVE_TYPE_QUAD, 
+	PRIMITIVE_TYPE_MAX
+};
+
 /* Forward declaration */
 struct SPlatformContext;
 class CRenderer;
@@ -51,6 +66,16 @@ class CRenderer;
 struct SViewport
 {
 	int x, y, width, height;
+};
+
+/*
+ * Basic rendering vertex structure.
+ */
+struct SBasicVertex
+{
+	Vec3 vertex;
+	Vec2 texcoord;
+	uint color;
 };
 
 /*
@@ -71,14 +96,14 @@ class CTexture
 	friend class CRenderer;
 public:
 	CTexture();
-	~CTexture();
+	virtual ~CTexture();
 	
-	bool LoadFromFile(const char* path);
+	virtual bool LoadFromFile(const char* path);
 	
 	int GetWidth() { return width; }
 	int GetHeight() { return height; }
 	
-private:
+protected:
 	int width;
 	int height;
 	uint handle;
@@ -123,7 +148,9 @@ public:
 	virtual void Bind();
 	virtual void Unbind();
 
-private:
+	uint GetVertexBufferFormat();
+
+protected:
 	void* bufdata;
 	uint bufsize;
 
@@ -171,62 +198,84 @@ public:
     // class constructor
     CRenderer();
     // class destructor
-    ~CRenderer();
+	virtual ~CRenderer();
     
-    void Init(void* window);
-    void Shutdown();
+	virtual void Init(void* window);
+	virtual void Shutdown();
     
+	// Vertex
+	void AddVertex2(float x, float y);
+	void AddVertex2Texcoord2(float x, float y, float s, float t);
+	void AddVertex2Texcoord2Color4(float x, float y, float s, float t, uint color);
+	void AddVertex2Color4(float x, float y, uint color);
+	void AddVertex3(float x, float y, float z);
+	virtual void FlushVertex(EPrimitiveType type);
+
     // Rendering
-	void DrawVertexBuffer(CVertexBuffer* vbuf, uint vertexcount);
+	virtual void DrawVertexBuffer(CVertexBuffer* vbuf, uint vertexcount, uint stride);
 	void DrawLine(float x1, float y1, float x2, float y2, uint color);
 	void DrawRectColoredWire(float x, float y, float w, float h, uint color);
 	void DrawTile(CTexture* texture, float x, float y, float w, float h, float s1, float t1, float s2, float t2);
     void DrawTexture(CTexture* texture, float x, float y, float w, float h);
-    void DrawTexture3D(CTexture* texture, float x, float y, float w, float h);
+    void DrawTextureColored(CTexture* texture, float x, float y, float w, float h, uint color);
 
 	// Special Effects
-	void DrawScreenOverlay(float r, float g, float b, float a);
+	virtual void DrawScreenOverlay(float r, float g, float b, float a);
 
 	// Matrix API
-	void PushTransformMatrix();
-	void Translate(float x, float y, float z);
-	void RotateZ(float angle);
-	void Scale(float scale);
-	void PopTransformMatrix();
+	virtual void PushTransformMatrix();
+	virtual void Translate(float x, float y, float z);
+	virtual void RotateZ(float angle);
+	virtual void Scale(float scale);
+	virtual void PopTransformMatrix();
 
-    void SetAlphaBlend(bool enable);
+	virtual void SetAlphaBlend(bool enable);
     
-    void SetViewport(int x, int y, int width, int height);
-    void SetTexture(CTexture* texture);
+    virtual void SetViewport(int x, int y, int width, int height);
+    virtual void SetTexture(CTexture* texture);
 
 	// Render Flags
-	void Set2DHighlight(bool enable) { enable ? flags |= RENDER_2DFX_HIGHLIGHT : flags &= ~RENDER_2DFX_HIGHLIGHT; UpdateRendererState(); }
-	void SetBlackAlpha(bool enable) { enable ? flags |= RENDER_BLACK_AS_ALPHA : flags &= ~RENDER_BLACK_AS_ALPHA; UpdateRendererState(); }
+	void Set2DHighlight(bool enable) { enable ? SetRenderFlag(RENDER_2DFX_HIGHLIGHT) : RemoveRenderFlag(RENDER_2DFX_HIGHLIGHT); }
+	void SetBlackAlpha(bool enable) { enable ? SetRenderFlag(RENDER_BLACK_AS_ALPHA) : RemoveRenderFlag(RENDER_BLACK_AS_ALPHA); }
+	void Set2DProjection(bool enable) { enable ? SetRenderFlag(RENDER_2D_PROJECTION) : RemoveRenderFlag(RENDER_2D_PROJECTION); }
+	void SetIdentityProjection() { SetRenderFlag(RENDER_IDENTITY_PROJECTION); }
+	void SetPolygonMode(bool solid);
     
-	void BeginFrame();
-	void EndFrame();
+	void SetRenderFlag(uint flag);
+	void RemoveRenderFlag(uint flag);
+
+	virtual void BeginFrame();
+	virtual void EndFrame();
 	
-	void Present();
+	virtual void Present();
+
+	virtual void SetProjection(bool thirddim);
     
     const SViewport& GetViewport() { return viewport; }
     
 	// WinAPI
-	void* Win32_GetWindow();
+	virtual void* Win32_GetWindow();
 
     // Visual factory
     CVisual* CreateVisual(EVisualType type);
     
     // Render object factory
-    CTexture* CreateTexture();
-	CVertexBuffer* CreateVertexBuffer();
+    virtual CTexture* CreateTexture();
+	virtual CVertexBuffer* CreateVertexBuffer();
 
-private:
-	void UpdateRendererState();
+protected:
+	virtual void UpdateRendererState();
 
-private:
+	void IdentityProjection();
+
+protected:
 	SViewport viewport;
 	SPlatformContext* context;
 	uint flags;
+
+protected:
+	SBasicVertex m_vertex[16];
+	int m_vertexcount;
 };
 
 extern CRenderer* renderer;
