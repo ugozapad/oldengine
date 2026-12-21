@@ -11,6 +11,7 @@
 #include "renderer.h"
 #include "timer.h"
 #include "game.h"
+#include "console.h"
 
 /**************************
  * Function Declarations
@@ -83,6 +84,7 @@ int WINAPI WinMain (HINSTANCE hInstance,
       NULL, NULL, hInstance, NULL);
 
     Debug_Init();
+	Debug_SetAdditionalOutput(ConsoleOutputFunction);
 
 	DPrintf("Starting rendering device at window %ix%i\n", width, height);
 
@@ -93,8 +95,10 @@ int WINAPI WinMain (HINSTANCE hInstance,
     /* Start renderer */
     renderer = new CRenderer();
     renderer->Init(hWnd);
+
+    console.Init();
 	
-	// #TODO: Shit...
+	// #TODO: normal video mode setting
 	renderer->SetViewport(0, 0, width, height);
 
 	/* Start game */
@@ -135,6 +139,8 @@ int WINAPI WinMain (HINSTANCE hInstance,
 			renderer->BeginFrame();
 			
 			game->Render();
+
+			console.Render();
 
 			renderer->EndFrame();
 

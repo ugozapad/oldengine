@@ -216,6 +216,7 @@ public:
 	void DrawLine(float x1, float y1, float x2, float y2, uint color);
 	void DrawRectColoredWire(float x, float y, float w, float h, uint color);
 	void DrawTile(CTexture* texture, float x, float y, float w, float h, float s1, float t1, float s2, float t2);
+	void DrawTileColored(CTexture* texture, float x, float y, float w, float h, float s1, float t1, float s2, float t2, uint color);
     void DrawTexture(CTexture* texture, float x, float y, float w, float h);
     void DrawTextureColored(CTexture* texture, float x, float y, float w, float h, uint color);
 

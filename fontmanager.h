@@ -29,6 +29,7 @@ public:
 	void Save(const char* filename);
 
 	void Print(float x, float y, const char* text);
+	void PrintColor(float x, float y, const char* text, uint color);
 
 	inline float GetSymbolHeight() { return chars['A' - ASCII_START].maxy - chars['A' - ASCII_START].miny * MAX_FONT_TEX_HEIGHT; }
 	float GetTextWidth(const char* text);

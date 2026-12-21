@@ -100,6 +100,10 @@ SOURCE=..\camera.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\Console.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\debug.cpp
 # End Source File
 # Begin Source File
@@ -189,6 +193,10 @@ SOURCE=..\array.h
 # Begin Source File
 
 SOURCE=..\camera.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\Console.h
 # End Source File
 # Begin Source File
 

@@ -20,12 +20,7 @@ CObject::CObject()
 
 CObject::~CObject()
 {
-	//visual = NULL;
-	
-	if (visual)
-	{
-		delete visual; visual = NULL;
-	}
+	visual = NULL;
 }
 
 void CObject::Update()

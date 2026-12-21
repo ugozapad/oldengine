@@ -244,6 +244,22 @@ void CRenderer::DrawTile(CTexture* texture, float x, float y, float w, float h, 
 	SetIdentityProjection();
 }
 
+void CRenderer::DrawTileColored(CTexture* texture, float x, float y, float w, float h, float s1, float t1, float s2, float t2, uint color)
+{
+	SetTexture(texture);
+
+	SetPolygonMode(true);
+	Set2DProjection(true);
+
+	AddVertex2Texcoord2Color4(x, y, s1, t1,color);
+	AddVertex2Texcoord2Color4(x + w, y, s2, t1,color);
+	AddVertex2Texcoord2Color4(x + w, y + h, s2, t2,color);
+	AddVertex2Texcoord2Color4(x, y + h, s1, t2,color);
+	FlushVertex(PRIMITIVE_TYPE_QUAD);
+
+	SetIdentityProjection();
+}
+
 void CRenderer::SetProjection(bool thirddim)
 {
 	if (thirddim)

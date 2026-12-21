@@ -138,6 +138,7 @@
   <ItemGroup>
     <ClCompile Include="..\camera.cpp" />
     <ClCompile Include="..\bullet.cpp" />
+    <ClCompile Include="..\Console.cpp" />
     <ClCompile Include="..\debug.cpp" />
     <ClCompile Include="..\filesystem.cpp" />
     <ClCompile Include="..\fontmanager.cpp" />
@@ -147,6 +148,7 @@
     <ClCompile Include="..\object.cpp" />
     <ClCompile Include="..\player.cpp" />
     <ClCompile Include="..\renderer.cpp" />
+    <ClCompile Include="..\Resource.cpp" />
     <ClCompile Include="..\rnd_d3d8.cpp" />
     <ClCompile Include="..\rnd_tex.cpp" />
     <ClCompile Include="..\rnd_texcontainer.cpp" />
@@ -162,6 +164,7 @@
     <ClInclude Include="..\camera.h" />
     <ClInclude Include="..\array.h" />
     <ClInclude Include="..\bullet.h" />
+    <ClInclude Include="..\Console.h" />
     <ClInclude Include="..\debug.h" />
     <ClInclude Include="..\filesystem.h" />
     <ClInclude Include="..\fontmanager.h" />
@@ -172,6 +175,7 @@
     <ClInclude Include="..\object.h" />
     <ClInclude Include="..\player.h" />
     <ClInclude Include="..\renderer.h" />
+    <ClInclude Include="..\Resource.h" />
     <ClInclude Include="..\rnd_dx8.h" />
     <ClInclude Include="..\str.h" />
     <ClInclude Include="..\timer.h" />

@@ -67,6 +67,16 @@ public:
 		return *this;
 	}
 
+	CStr& operator=(const CStr& source)
+	{
+		Free();
+
+		if (source.m_Text != NULL)
+			Copy(source.m_Text);
+
+		return *this;
+	}
+
 	int Compare( const CStr& string ) const
 	{
 		if ( m_Text == NULL && string.m_Text == NULL )

@@ -282,6 +282,11 @@ void CFont::Save(const char* filename)
 
 void CFont::Print(float x, float y, const char* text)
 {
+	PrintColor(x, y, text, COLOR_RGBA(255, 255, 255, 255));
+}
+
+void CFont::PrintColor(float x, float y, const char* text, uint color)
+{
 	renderer->SetAlphaBlend(true);
 	renderer->SetBlackAlpha(true);
 
@@ -306,9 +311,10 @@ void CFont::Print(float x, float y, const char* text)
 		width += fW;
 		if (c != ' ')
 		{
-			renderer->DrawTile(texture, x2, y2, fW, fH,
+			renderer->DrawTileColored(texture, x2, y2, fW, fH,
 				chars[c - ASCII_START].minx, chars[c - ASCII_START].miny, 
-				chars[c - ASCII_START].maxx, chars[c - ASCII_START].maxy);
+				chars[c - ASCII_START].maxx, chars[c - ASCII_START].maxy,
+				color);
 		}
 
 		x2 += fW;
