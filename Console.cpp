@@ -36,6 +36,9 @@ void CConsole::Init()
 {
 	static CCmd_Quit cmd_quit;
 	AddCommand(&cmd_quit);
+
+	static CCmd_Help cmd_help;
+	AddCommand(&cmd_help);
 }
 
 void CConsole::AddCommand(IConsole_Command* pCommand)
@@ -66,24 +69,17 @@ void CConsole::RemoveCommand(IConsole_Command* pCommand)
 void CConsole::Execute(const char* text)
 {
 	static char buffer[10240];
+	TArray<CStr> arguments;
 
 	strcpy(buffer,text);
 
 	char *commandName = ConsoleStrTok( buffer );
-
 	char *commandArg = ConsoleStrTok( NULL );
-
-	TArray<CStr> arguments;
-    
-	int numArgs = 0;
-
+	
     while ( commandArg != NULL ) {
-        ++numArgs;
 		arguments.Add(CStr(commandArg));
-        // ...do your per-argument processing, type checking etc.
         // Get the next argument token
         commandArg = ConsoleStrTok( NULL );
-
     }
 
 	for( int i = 0; i < m_Commands.GetSize(); i++ )
@@ -103,8 +99,6 @@ void CConsole::Render()
 	if(!m_bToggle)
 		return;
 
-	OnEvent();
-
 	renderer->DrawTextureColored(NULL, 0.0f, 0.0f, renderer->GetViewport().width, renderer->GetViewport().height * 0.5f, COLOR_RGBA(32,32,32,255));
 
 	CFont *pFont = fontman.sysfont;
@@ -121,14 +115,59 @@ void CConsole::Render()
 	pFont->PrintColor(0.0f, (renderer->GetViewport().height * 0.5f)-15.f, input, COLOR_RGBA(128, 128, 255, 255));
 }
 
-void CConsole::OnEvent()
+void CConsole::OnEvent(int key)
 {
-	if (input->IsPressed(VK_RETURN) && !m_promt.IsEmpty())
+	if (!m_bToggle)
+		return;
+
+	if (key == VK_RETURN && !m_promt.IsEmpty())
 	{
+		DPrintf("> %s\n", m_promt.GetText());
 		Execute(m_promt.GetText());
-		DPrintf("> %s", m_promt.GetText());
 		m_promt.Clear();
+		return;
 	}
+
+	if (key == VK_OEM_3)
+	{
+		SetStatus(false);
+		return;
+	}
+
+	if (isascii((char)key))
+	{
+		char buf[128];
+		sprintf(buf, "%s%c", m_promt.IsEmpty() ? "" : m_promt.GetText(), tolower((char)key));
+		m_promt = buf;
+	}
+}
+
+void CConsole::SetStatus(bool Status)
+{
+	m_bToggle = Status;
+}
+
+void CConsole::Toggle()
+{
+	m_bToggle = !m_bToggle;
+}
+
+bool CConsole::IsToggled()
+{
+	return m_bToggle;
+}
+
+void CConsole::Help()
+{
+	CStr str;
+
+	for( int i = 0; i < m_Commands.GetSize(); i++ )
+	{
+		m_Commands[i]->GetInfo(str);
+		DPrintf("%s %s\n", m_Commands[i]->m_name.GetText(), str.GetText());
+	}
+
+	DPrintf("total commands %d\n", m_Commands.GetSize());
 }
 
 void CConsole::Output( const char* msg )
@@ -151,6 +190,20 @@ void CCmd_Quit::Execute( const TArray<CStr>& args )
 
 //-----------------------------------------------------------------
 
+void CCmd_Help::Execute( const TArray<CStr>& args )
+{
+	console.Help();
+}
+
+//-----------------------------------------------------------------
+
+void CCmd_ToggleConsole::Execute( const TArray<CStr>& args )
+{
+	console.Toggle();
+}
+
+//-----------------------------------------------------------------
+
 void CCmd_External::Execute( const TArray<CStr>& args )
 {
 	ASSERT(m_pfnCmdExecute);
@@ -169,6 +222,11 @@ void CCmd_Variable::Execute( const TArray<CStr>& args )
 	{
 		DPrintf("%s %s", m_name.GetText(), m_value.GetText());
 	}
+}
+
+void CCmd_Variable::GetInfo( CStr& str )
+{
+	str = m_value;
 }
 
 const CStr& CCmd_Variable::GetValue()

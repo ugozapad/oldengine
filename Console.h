@@ -18,13 +18,15 @@ public:
 	CStr			m_name;
 
 public:
-	IConsole_Command(const CStr& str);
+	IConsole_Command( const CStr& str );
 	virtual ~IConsole_Command() {}
 	
 	virtual void Execute( const TArray<CStr>& args ) = 0;
+
+	virtual void GetInfo( CStr& str ) { str = ""; }
 };
 
-inline IConsole_Command::IConsole_Command(const CStr& str)
+inline IConsole_Command::IConsole_Command( const CStr& str )
 {
 	m_name = str;
 }
@@ -35,6 +37,26 @@ class CCmd_Quit : public IConsole_Command
 {
 public:
 	CCmd_Quit() : IConsole_Command("quit") {}
+
+	virtual void Execute( const TArray<CStr>& args );
+};
+
+//-----------------------------------------------------------------
+
+class CCmd_Help : public IConsole_Command
+{
+public:
+	CCmd_Help() : IConsole_Command("help") {}
+
+	virtual void Execute( const TArray<CStr>& args );
+};
+
+//-----------------------------------------------------------------
+
+class CCmd_ToggleConsole : public IConsole_Command
+{
+public:
+	CCmd_ToggleConsole() : IConsole_Command("toggleconsole") {}
 
 	virtual void Execute( const TArray<CStr>& args );
 };
@@ -70,6 +92,7 @@ public:
 	}
 
 	virtual void Execute( const TArray<CStr>& args );
+	virtual void GetInfo( CStr& str );
 
 	const CStr& GetValue();
 
@@ -88,8 +111,8 @@ public:
 
 	void Init();
 
-	void AddCommand(IConsole_Command* pCommand);
-	void RemoveCommand(IConsole_Command* pCommand);
+	void AddCommand( IConsole_Command* pCommand );
+	void RemoveCommand( IConsole_Command* pCommand );
 
 	void Execute(const char* text);
 
@@ -97,7 +120,13 @@ public:
 
 	void Render();
 
-	void OnEvent();
+	void OnEvent(int key);
+
+	void SetStatus(bool Status);
+	void Toggle();
+	bool IsToggled();
+
+	void Help();
 
 private:
 	TArray<IConsole_Command*> m_Commands;

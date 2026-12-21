@@ -17,3 +17,15 @@ Uncached loading : data/textures/health.png
 Loading world data/levels/test.txt
 Uncached loading : data/textures/koshka1.jpg
 Uncached loading : data/textures/pc.png
+> help
+quit 
+help 
+dump 
+total commands 3
+> dump
+--- dump textures ---
+--- dump visuals ---
+0: data/textures/koshka1.jpg
+1: data/textures/pc.png
+--- dump sounds ---
+> quit

@@ -12,6 +12,7 @@
 #include "timer.h"
 #include "game.h"
 #include "console.h"
+#include "Resource.h"
 
 /**************************
  * Function Declarations
@@ -21,6 +22,8 @@
 LRESULT CALLBACK WndProc (HWND hWnd, UINT message,WPARAM wParam, LPARAM lParam);
 void InitConsole();
 void LoadSettings(int* width, int* height);
+void Key_Event(int key, BOOL bTurnOn);
+void Register_ConsoleCommands();
 
 #ifdef _CONSOLE
 /**************************
@@ -92,12 +95,14 @@ int WINAPI WinMain (HINSTANCE hInstance,
 	input = new CInput();
 	input->Init();
 
+    /* start console */
+    console.Init();
+    Register_ConsoleCommands();
+
     /* Start renderer */
     renderer = new CRenderer();
     renderer->Init(hWnd);
 
-    console.Init();
-	
 	// #TODO: normal video mode setting
 	renderer->SetViewport(0, 0, width, height);
 
@@ -197,12 +202,12 @@ LRESULT CALLBACK WndProc (HWND hWnd, UINT message,
             return 0;
 		}
 		
-		input->OnKeyAction((int)wParam, true);
+        Key_Event((int)wParam, true);
 		
         return 0;
 
 	case WM_KEYUP:
-		input->OnKeyAction((int)wParam, false);
+        Key_Event((int)wParam, false);
 		
 		return 0;
 
@@ -268,3 +273,45 @@ void LoadSettings(int* width, int* height)
 	}
 }
 
+/********************
+ * Key Procedure
+ *
+ ********************/
+
+void Key_Event(int key, BOOL bTurnOn)
+{
+    if( key == VK_OEM_3 && bTurnOn && !console.IsToggled() )
+    {
+        console.SetStatus(true);
+        return;
+    }
+
+    if( console.IsToggled() && bTurnOn )
+    {
+        console.OnEvent(key);
+        return;
+    }
+
+    input->OnKeyAction(key, bTurnOn);
+}
+
+/********************
+ * Engine console commands
+ *
+ ********************/
+
+class CCmd_Resource_Dump : public IConsole_Command
+{
+public:
+    CCmd_Resource_Dump() : IConsole_Command("dump") {}
+
+	virtual void Execute( const TArray<CStr>& args )
+    {
+        g_pResourceManager->Dump();
+    }
+} s_CCmd_Resource_Dump;
+
+void Register_ConsoleCommands()
+{
+    console.AddCommand(&s_CCmd_Resource_Dump);
+}

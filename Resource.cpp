@@ -79,6 +79,37 @@ CResourceManager::~CResourceManager()
 {
 }
 
+void CResourceManager::Init()
+{
+}
+
+void CResourceManager::Shutdown()
+{
+}
+
+void CResourceManager::Dump()
+{
+	int i;
+
+	DPrintf("--- dump textures ---\n");
+	for (i = 0; i < m_resources[CResource::RESTYPE_TEXTURE].GetSize(); i++)
+	{
+		DPrintf("%d: %s\n", i, m_resources[CResource::RESTYPE_TEXTURE][i]->m_filename.GetText());
+	}
+
+	DPrintf("--- dump visuals ---\n");
+	for (i = 0; i < m_resources[CResource::RESTYPE_VISUAL].GetSize(); i++)
+	{
+		DPrintf("%d: %s\n", i, m_resources[CResource::RESTYPE_VISUAL][i]->m_filename.GetText());
+	}
+
+	DPrintf("--- dump sounds ---\n");
+	for (i = 0; i < m_resources[CResource::RESTYPE_SOUND].GetSize(); i++)
+	{
+		DPrintf("%d: %s\n", i, m_resources[CResource::RESTYPE_SOUND][i]->m_filename.GetText());
+	}
+}
+
 CResource* CResourceManager::LoadResource(const char* filename, CResource::EResourceType type)
 {
 	ASSERT(type>= CResource::RESTYPE_NONE||type<= CResource::RESTYPE_MAX);

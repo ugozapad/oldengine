@@ -60,6 +60,11 @@ public:
 	CResourceManager();
 	~CResourceManager();
 
+	void Init();
+	void Shutdown();
+
+	void Dump();
+
 	CResource* LoadResource(const char* filename, CResource::EResourceType type);
 
 	CVisual* LoadVisual(const char* filename);
