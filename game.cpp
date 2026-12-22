@@ -7,6 +7,7 @@
 #include "game.h"
 #include "world.h"
 #include "bullet.h"
+#include "console.h"
 
 CGame* game = NULL;
 
@@ -112,6 +113,20 @@ void CFrontend::CloseHUD()
 
 ///////////////////////////////////////////////////////////////////////////////
 
+class CCmd_loadworld : public IConsole_Command
+{
+public:
+	CCmd_loadworld() : IConsole_Command("loadworld") {}
+
+	virtual void Execute( const TArray<CStr>& args )
+    {
+		if(args.GetSize()>0)
+			game->LoadWorld(args[0].GetText());
+    }
+} cmd_loadworld;
+
+///////////////////////////////////////////////////////////////////////////////
+
 CGame::CGame()
 {
 	world = NULL;
@@ -127,6 +142,8 @@ CGame::~CGame()
 
 void CGame::Init()
 {
+	console.AddCommand(&cmd_loadworld);
+
 	// game init
 	bulletMan.Create();
 
@@ -138,7 +155,7 @@ void CGame::Init()
 	g_pDesktop->SetSize((float)viewport.width, (float)viewport.height);
 
 	frontend.Init();
-	frontend.OpenHUD();
+	frontend.OpenMainMenu();
 	
 	/*
 	CWndBase* img = new CWndBase();
@@ -149,7 +166,7 @@ void CGame::Init()
 
 	g_pDesktop->AddChildren(&debugText);
 	
-	LoadWorld("data/levels/test.txt");
+	//LoadWorld("data/worlds/test.txt");
 }
 
 void CGame::Shutdown()
@@ -162,6 +179,8 @@ void CGame::Shutdown()
 
 	// game shutdown
 	bulletMan.Destroy();
+
+	console.RemoveCommand(&cmd_loadworld);
 }
 
 void CGame::LoadWorld(const char* filename)

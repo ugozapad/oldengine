@@ -280,7 +280,7 @@ void LoadSettings(int* width, int* height)
 
 void Key_Event(int key, BOOL bTurnOn)
 {
-    if( key == VK_OEM_3 && bTurnOn && !console.IsToggled() )
+    if( key == 0xC0 && bTurnOn && !console.IsToggled() )
     {
         console.SetStatus(true);
         return;
@@ -309,9 +309,12 @@ public:
     {
         g_pResourceManager->Dump();
     }
-} s_CCmd_Resource_Dump;
+} cmd_resource_dump;
+
+CCmd_Variable cmd_test("test","1");
 
 void Register_ConsoleCommands()
 {
-    console.AddCommand(&s_CCmd_Resource_Dump);
+    console.AddCommand(&cmd_resource_dump);
+    console.AddCommand(&cmd_test);
 }

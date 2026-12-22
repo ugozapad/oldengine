@@ -23,6 +23,7 @@ public:
 	
 	virtual void Execute( const TArray<CStr>& args ) = 0;
 
+	virtual const CStr& GetName() { return m_name; }
 	virtual void GetInfo( CStr& str ) { str = ""; }
 };
 
@@ -57,6 +58,16 @@ class CCmd_ToggleConsole : public IConsole_Command
 {
 public:
 	CCmd_ToggleConsole() : IConsole_Command("toggleconsole") {}
+
+	virtual void Execute( const TArray<CStr>& args );
+};
+
+//-----------------------------------------------------------------
+
+class CCmd_Save : public IConsole_Command
+{
+public:
+	CCmd_Save() : IConsole_Command("save") {}
 
 	virtual void Execute( const TArray<CStr>& args );
 };
@@ -128,10 +139,13 @@ public:
 
 	void Help();
 
+	void Save(const char* filename);
+
 private:
 	TArray<IConsole_Command*> m_Commands;
 	TArray<CStr> m_history;
 	CStr m_promt;
+	int m_scroll;
 	bool m_bToggle;
 };
 

@@ -42,6 +42,7 @@ public:
 	CStr m_Text;
 	Vec2 m_Position;
 	Vec2 m_Size;
+	uint m_Color;
 };
 
 extern CWndBase* g_pDesktop;
@@ -53,6 +54,9 @@ public:
 	virtual ~CWndButton();
 
 	virtual void Render();
+
+private:
+	uint m_HoveredColor;
 };
 
 class CWndDebugText : public CWndBase

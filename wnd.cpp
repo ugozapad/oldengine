@@ -15,6 +15,7 @@ CWndBase::CWndBase(void)
 	m_Position.y = 0.f;
 	m_Size.x = 0.f;
 	m_Size.y = 0.f;
+	m_Color = COLOR_RGBA(255, 255, 255, 255);
 }
 
 CWndBase::~CWndBase(void)
@@ -36,8 +37,8 @@ void CWndBase::Render()
 		if (Flags & WNDFLAG_TRANSPARENT)
 			renderer->SetAlphaBlend(true);
 
-		renderer->DrawTexture(m_pTexture, m_Position.x, m_Position.y, 
-			m_Size.x, m_Size.y);
+		renderer->DrawTextureColored(m_pTexture, m_Position.x, m_Position.y, 
+			m_Size.x, m_Size.y, m_Color);
 	}
 
 	// render text
@@ -157,6 +158,8 @@ void CWndBase::RemoveChildren(CWndBase* pWnd)
 
 CWndButton::CWndButton()
 {
+	m_Color = COLOR_RGBA(128, 128, 128, 255);
+	m_HoveredColor = COLOR_RGBA(255, 255, 255, 255);
 }
 
 CWndButton::~CWndButton()
@@ -178,7 +181,15 @@ void CWndButton::Render()
 		y <= (float)my && (float)my <= cy)
 		hovered = true;
 
+	uint color = m_Color;
+
+	if (hovered)
+		m_Color = m_HoveredColor;
+
 	CWndBase::Render();
+
+	if (hovered)
+		m_Color = color;
 }
 
 CWndDebugText debugText;

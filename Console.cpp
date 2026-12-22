@@ -24,6 +24,7 @@ CConsole console;
 CConsole::CConsole()
 {
 	m_promt = "";
+	m_scroll = 0;
 	m_bToggle = false;
 }
 
@@ -39,6 +40,9 @@ void CConsole::Init()
 
 	static CCmd_Help cmd_help;
 	AddCommand(&cmd_help);
+
+	static CCmd_Save cmd_save;
+	AddCommand(&cmd_save);
 }
 
 void CConsole::AddCommand(IConsole_Command* pCommand)
@@ -91,7 +95,7 @@ void CConsole::Execute(const char* text)
 		}
 	}
 
-	DPrintf("unknown command %s", commandName);
+	DPrintf("unknown command %s\n", commandName);
 }
 
 void CConsole::Render()
@@ -104,9 +108,13 @@ void CConsole::Render()
 	CFont *pFont = fontman.sysfont;
 	float step = 0.0f;
 
-	for( int i = 0; i < m_history.GetSize(); i++ )
+	for( int i = 0; i < m_history.GetSize() - m_scroll; i++ )
 	{
-		pFont->PrintColor(0.0f, step, m_history[i].GetText(), COLOR_RGBA(255, 255, 255, 255));
+		if(m_history[i][0]=='>')
+			pFont->PrintColor(0.0f, step, m_history[i].GetText(), COLOR_RGBA(128, 128, 255, 255));
+		else
+			pFont->PrintColor(0.0f, step, m_history[i].GetText(), COLOR_RGBA(255, 255, 255, 255));
+		
 		step += 14.0f;
 	}
 
@@ -128,17 +136,27 @@ void CConsole::OnEvent(int key)
 		return;
 	}
 
-	if (key == VK_OEM_3)
+	if (key == 0xC0)
 	{
 		SetStatus(false);
 		return;
 	}
 
-	if (isascii((char)key))
+	if (isascii((char)key)&& isprint((char)key))
 	{
 		char buf[128];
 		sprintf(buf, "%s%c", m_promt.IsEmpty() ? "" : m_promt.GetText(), tolower((char)key));
 		m_promt = buf;
+		return;
+	}
+
+	if(key== VK_BACK&&!m_promt.IsEmpty()&&m_promt.GetLength()>0)
+	{
+		char buf[1024];
+		strcpy(buf,m_promt.GetText());
+		buf[m_promt.GetLength()-1]=0;
+		m_promt=buf;
+		return;
 	}
 }
 
@@ -175,6 +193,29 @@ void CConsole::Output( const char* msg )
 	m_history.Add(CStr(msg));
 }
 
+void CConsole::Save(const char* filename)
+{
+	CStr str;
+
+	FILE* file = fopen(filename, "w+");
+	if (!file)
+	{
+		DPrintf("CConsole::Save: failed to save %s\n", filename);
+		return;
+	}
+
+	for( int i = 0; i < m_Commands.GetSize(); i++ )
+	{
+		m_Commands[i]->GetInfo(str);
+		if(str.GetLength()>0)
+			fprintf(file,"%s %s\n", m_Commands[i]->GetName().GetText(), str.GetText());
+	}
+
+	fclose(file);
+
+	DPrintf("saved config to %s\n",filename);
+}
+
 void ConsoleOutputFunction( const char* msg )
 {
 	console.Output(msg);
@@ -200,6 +241,22 @@ void CCmd_Help::Execute( const TArray<CStr>& args )
 void CCmd_ToggleConsole::Execute( const TArray<CStr>& args )
 {
 	console.Toggle();
+}
+
+//-----------------------------------------------------------------
+
+void CCmd_Save::Execute( const TArray<CStr>& args )
+{
+	if(args.GetSize()>0)
+	{
+		char buf[64];
+		sprintf(buf,"%s.cfg",args[0].GetText());
+		console.Save(buf);
+	}
+	else
+	{
+		DPrintf("save: no input file\n");
+	}
 }
 
 //-----------------------------------------------------------------
