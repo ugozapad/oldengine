@@ -9,29 +9,6 @@
 #include "stb_image.h"
 #include <fontmanager.h>
 
-
-struct MATRIX {
-	union {
-		struct {
-			float        _11, _12, _13, _14;
-			float        _21, _22, _23, _24;
-			float        _31, _32, _33, _34;
-			float        _41, _42, _43, _44;
-
-		};
-		float m[4][4];
-	};
-
-	inline MATRIX& build_projection_ortho(float w, float h, float zn, float zf)
-	{
-		_11 = 2.0f / w;	_12 = 0;		_13 = 0;			_14 = 0;
-		_21 = 0;		_22 = 2.0f / h;	_23 = 0;			_24 = 0;
-		_31 = 0;		_32 = 0;		_33 = 1.0f / (zf - zn);	_34 = 0;
-		_41 = 0;		_42 = 0;		_43 = zn / (zn - zf);	_44 = 1.0f;
-		return *this;
-	}
-};
-
 void myhrcheck(const char* _Message, const char* _File, unsigned _Line, HRESULT _Hresult)
 {
 	char szMessage[1024];

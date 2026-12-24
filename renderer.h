@@ -20,7 +20,8 @@ enum EPixelFormat
 enum EVisualType
 {
     VISUAL_SPRITE,
-    VISUAL_MODEL
+    VISUAL_MODEL,
+	VISUAL_SKELETON
 };
 
 enum ERenderFlags
@@ -43,9 +44,17 @@ enum EVertexBufferFlags
 enum EVertexFormat
 {
 	VERTEX_FORMAT_POSITION = 1 << 1,		// Float 3
-	VERTEX_FORMAT_COLOR = 1 << 2,			// UINT
-	VERTEX_FORMAT_TEXCOORD0 = 1 << 3,		// Float 2
-	VERTEX_FORMAT_TEXCOORD1 = 1 << 4,		// Float 2
+	VERTEX_FORMAT_NORMAL = 1 << 2,		// Float 3
+	VERTEX_FORMAT_COLOR = 1 << 3,			// UINT
+	VERTEX_FORMAT_TEXCOORD0 = 1 << 4,		// Float 2
+	VERTEX_FORMAT_TEXCOORD1 = 1 << 5,		// Float 2
+};
+
+enum EVertexBufferLockFlags
+{
+	VERTEX_BUFFER_LOCK_READONLY = 0x001,
+	VERTEX_BUFFER_LOCK_WRITEONLY = 0x002,
+	VERTEX_BUFFER_LOCK_NOOVERWRITE = 0x004,
 };
 
 enum EPrimitiveType
@@ -147,6 +156,9 @@ public:
 
 	virtual void Bind();
 	virtual void Unbind();
+
+	virtual bool Lock( uint lockFlags, void **ppData );
+	virtual void Unlock();
 
 	uint GetVertexBufferFormat();
 

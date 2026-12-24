@@ -312,9 +312,13 @@ public:
 } cmd_resource_dump;
 
 CCmd_Variable cmd_test("test","1");
-
+CCmd_Variable r_show_stats("r_show_stats", "0");
 void Register_ConsoleCommands()
 {
     console.AddCommand(&cmd_resource_dump);
     console.AddCommand(&cmd_test);
+	console.AddCommand(&r_show_stats);
+
+
+	cmd_test.GetIntValue();
 }

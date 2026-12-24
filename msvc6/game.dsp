@@ -53,7 +53,7 @@ BSC32=bscmake.exe
 # ADD BSC32 /nologo
 LINK32=link.exe
 # ADD BASE LINK32 kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /nologo /subsystem:windows /machine:I386
-# ADD LINK32 kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib opengl32.lib /nologo /subsystem:windows /machine:I386
+# ADD LINK32 kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib opengl32.lib /nologo /subsystem:windows /debug /machine:I386
 
 !ELSEIF  "$(CFG)" == "game - Win32 Debug"
 
@@ -164,6 +164,10 @@ SOURCE=..\rnd_vbuf.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\Skeleton.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\timer.cpp
 # End Source File
 # Begin Source File
@@ -220,6 +224,10 @@ SOURCE=..\input.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\lemath.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\math.h
 # End Source File
 # Begin Source File
@@ -241,6 +249,10 @@ SOURCE=..\renderer.h
 # Begin Source File
 
 SOURCE=..\Resource.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\Skeleton.h
 # End Source File
 # Begin Source File
 

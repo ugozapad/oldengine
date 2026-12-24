@@ -11,6 +11,7 @@
 // Visuals
 #include "visual_sprite.h"
 #include "model.h"
+#include "Skeleton.h"
 
 struct SPlatformContext
 {
@@ -537,6 +538,9 @@ CVisual* CRenderer::CreateVisual(EVisualType type)
     	break;
 	case VISUAL_MODEL:
 		visual = new CModel();
+    	break;
+	case VISUAL_SKELETON:
+		visual = new CSkeleton();
     	break;
     }
 
